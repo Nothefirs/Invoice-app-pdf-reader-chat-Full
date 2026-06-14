@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice AI Assistant Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background: #f4f4f9;
+        display: flex;
+        gap: 20px;
+      }
+      .left-panel {
+        flex: 1;
+      }
+      .right-panel {
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #log,
+      #chatBox {
+        background: #222;
+        color: #0f0;
+        padding: 15px;
+        border-radius: 8px;
+        height: 300px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 12px;
+      }
+
+      .upload-section,
+      .chat-section {
+        margin-bottom: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .status-update {
+        margin-bottom: 8px;
+        border-bottom: 1px solid #444;
+        padding-bottom: 4px;
+      }
+
+      /* Chat Styles */
+      #chatBox {
+        background: #f8f9fa;
+        color: #333;
+        border: 1px solid #ddd;
+      }
+      .msg {
+        margin-bottom: 10px;
+        padding: 8px;
+        border-radius: 5px;
+      }
+      .user-msg {
+        background: #e3f2fd;
+        text-align: right;
+        margin-left: 20%;
+      }
+      .ai-msg {
+        background: #f1f1f1;
+        margin-right: 20%;
+        border-left: 4px solid #076fe5;
+      }
+      .ai-data {
+        font-size: 10px;
+        color: #666;
+        background: #fff;
+        padding: 5px;
+        margin-top: 5px;
+        border: 1px dashed #ccc;
+      }
+
+      input[type='text'] {
+        width: 70%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+      }
+      button {
+        padding: 8px 15px;
+        cursor: pointer;
+        background: #076fe5;
+        color: white;
+        border: none;
+        border-radius: 4px;
+      }
+      button:hover {
+        background: #0656b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left-panel">
+      <h1>Invoice Processor</h1>
+
+      <div class="upload-section">
+        <h3>1. Upload Invoice</h3>
+        <input type="file" id="fileInput" />
+        <button onclick="uploadFile()">Upload</button>
+      </div>
+
+      <h3>2. Real-time Logs (WebSockets)</h3>
+      <div id="log"></div>
+    </div>
+
+    <div class="right-panel">
+      <h1>AI Assistant</h1>
+
+      <div class="chat-section">
+        <div id="chatBox">
+          <div class="msg ai-msg">
+            Hello! I can help you manage invoices. Try asking "List my invoices"
+            or "Retry invoice [ID]".
+          </div>
+        </div>
+        <div style="margin-top: 10px; display: flex; gap: 5px">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type a message..."
+            onkeypress="if (event.key === 'Enter') sendMessage();"
+          />
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const socket = io('http://localhost:3000');
+      const logElement = document.getElementById('log');
+      const chatBox = document.getElementById('chatBox');
+
+      socket.on('connect', () => addLog('✅ Connected to WebSocket'));
+
+      socket.on('invoice-updated', (data) => {
+        addLog(
+          `🔔 UPDATE: Invoice [${data.id.slice(0, 8)}] status: <b>${data.status.toUpperCase()}</b>`,
+        );
+        console.log('Socket Data:', data);
+      });
+
+      async function uploadFile() {
+        const fileInput = document.getElementById('fileInput');
+        if (!fileInput.files[0]) return alert('Please select a file');
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        addLog('📤 Uploading file...');
+        try {
+          const response = await fetch(
+            'http://localhost:3000/invoices/upload',
+            { method: 'POST', body: formData },
+          );
+          const result = await response.json();
+          addLog(`🚀 Upload successful! ID: ${result.id}`);
+        } catch (err) {
+          addLog(`❌ Upload failed: ${err.message}`);
+        }
+      }
+
+      async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // Додаємо повідомлення юзера в чат
+        appendChatMessage('user', message);
+        input.value = '';
+
+        try {
+          const response = await fetch('http://localhost:3000/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message }),
+          });
+          const result = await response.json();
+
+          // Додаємо відповідь AI
+          appendChatMessage('assistant', result.content, result.data);
+        } catch (err) {
+          appendChatMessage('assistant', 'Error: Could not reach AI server.');
+        }
+      }
+
+      function appendChatMessage(role, text, data = null) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `msg ${role === 'user' ? 'user-msg' : 'ai-msg'}`;
+        msgDiv.innerHTML = `<b>${role === 'user' ? 'You' : 'AI'}:</b><br>${text}`;
+
+        if (data) {
+          const dataDiv = document.createElement('div');
+          dataDiv.className = 'ai-data';
+          dataDiv.innerText = JSON.stringify(data, null, 2);
+          msgDiv.appendChild(dataDiv);
+        }
+
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function addLog(message) {
+        const div = document.createElement('div');
+        div.className = 'status-update';
+        div.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logElement.prepend(div);
+      }
+    </script>
+  </body>
+</html>

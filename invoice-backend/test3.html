@@ -1,0 +1,272 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: 'Helvetica', sans-serif;
+        color: #222;
+        padding: 30px;
+        line-height: 1.4;
+      }
+      .invoice-container {
+        max-width: 900px;
+        margin: auto;
+        border: 1px solid #ccc;
+        padding: 40px;
+        background: #fff;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        border-bottom: 4px solid #333;
+        padding-bottom: 20px;
+      }
+      .company-logo {
+        font-size: 32px;
+        font-weight: 900;
+        color: #1a365d;
+      }
+      .meta-info {
+        text-align: right;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+      }
+      th {
+        background: #1a365d;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-size: 13px;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #edf2f7;
+        font-size: 12px;
+      }
+      .totals {
+        margin-left: auto;
+        width: 300px;
+        margin-top: 30px;
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+      }
+      .grand-total {
+        font-size: 20px;
+        font-weight: bold;
+        border-top: 2px solid #333;
+        padding-top: 10px;
+        color: #c53030;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-container">
+      <div class="header">
+        <div class="company-logo">MEGA-CORP INDUSTRIAL SUPPLIES</div>
+        <div class="meta-info">
+          <p><b>Invoice #:</b> MC-2024-000941</p>
+          <p><b>Date:</b> June 14, 2024</p>
+          <p><b>Due Date:</b> July 14, 2024</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 30px">
+        <p>
+          <b>Bill To:</b><br />
+          Danylo Vavreniuk Tech<br />
+          Kyiv, Ukraine, 01001
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>MacBook Pro 16" M3 Max (64GB RAM, 2TB SSD)</td>
+            <td>2</td>
+            <td>$3,999.00</td>
+            <td>$7,998.00</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Dell UltraSharp 32" 4K Monitor (U3223QE)</td>
+            <td>4</td>
+            <td>$849.00</td>
+            <td>$3,396.00</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Logitech MX Master 3S Mouse</td>
+            <td>5</td>
+            <td>$99.00</td>
+            <td>$495.00</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Keychron Q6 Mechanical Keyboard</td>
+            <td>5</td>
+            <td>$190.00</td>
+            <td>$950.00</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Herman Miller Aeron Chair (Size B)</td>
+            <td>3</td>
+            <td>$1,450.00</td>
+            <td>$4,350.00</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Standing Desk Frame (Dual Motor)</td>
+            <td>3</td>
+            <td>$450.00</td>
+            <td>$1,350.00</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Solid Wood Tabletop (Oak, 180x80)</td>
+            <td>3</td>
+            <td>$300.00</td>
+            <td>$900.00</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Cisco Meraki MX67 Router</td>
+            <td>1</td>
+            <td>$750.00</td>
+            <td>$750.00</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Ubiquiti UniFi 6 Pro Access Point</td>
+            <td>3</td>
+            <td>$150.00</td>
+            <td>$450.00</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>CAT6 Ethernet Cable (10m, Blue)</td>
+            <td>20</td>
+            <td>$12.00</td>
+            <td>$240.00</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Thunderbolt 4 Docking Station</td>
+            <td>5</td>
+            <td>$280.00</td>
+            <td>$1,400.00</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Sony WH-1000XM5 Headphones</td>
+            <td>5</td>
+            <td>$349.00</td>
+            <td>$1,745.00</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>Blue Yeti USB Microphone</td>
+            <td>2</td>
+            <td>$129.00</td>
+            <td>$258.00</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>Elgato Facecam Pro 4K</td>
+            <td>2</td>
+            <td>$299.00</td>
+            <td>$598.00</td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>APC Smart-UPS 1500VA</td>
+            <td>2</td>
+            <td>$550.00</td>
+            <td>$1,100.00</td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>External SSD 4TB (Samsung T7)</td>
+            <td>4</td>
+            <td>$320.00</td>
+            <td>$1,280.00</td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>Office Stationery Bundle (Pens, Paper)</td>
+            <td>10</td>
+            <td>$25.00</td>
+            <td>$250.00</td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td>Whiteboard Magnetic (120x90)</td>
+            <td>1</td>
+            <td>$120.00</td>
+            <td>$120.00</td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td>LED Strip Lighting (Smart RGB)</td>
+            <td>8</td>
+            <td>$45.00</td>
+            <td>$360.00</td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>Coffee Machine (DeLonghi Magnifica)</td>
+            <td>1</td>
+            <td>$650.00</td>
+            <td>$650.00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <div class="total-row">
+          <span>Subtotal:</span><span>$32,640.00</span>
+        </div>
+        <div class="total-row">
+          <span>Tax (VAT 20%):</span><span>$6,528.00</span>
+        </div>
+        <div class="total-row">
+          <span>Corporate Discount (5%):</span><span>-$652.80</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>TOTAL PAYABLE:</span>
+          <span>$38,515.20</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 50px; font-size: 10px; color: #777">
+        <p>
+          Payment Terms: Net 30. Please include invoice number in your bank
+          transfer reference.
+        </p>
+        <p>
+          Bank: Global Bank Corp | SWIFT: GBCXXUA | IBAN:
+          UA123456789000000000000000
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
